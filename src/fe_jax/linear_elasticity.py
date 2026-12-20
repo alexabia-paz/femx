@@ -45,7 +45,7 @@ def elastic_isotropic(eps_dd: jnp.ndarray, material_params_m: jnp.ndarray):
             [
                 [1.0-nu, nu    , 0.0            ],
                 [nu    , 1.0-nu, 0.0            ],
-                [0.0   , 0.0   , (1.0-2.0*nu)/nu]
+                [0.0   , 0.0   , (1.0-2.0*nu)/2.0]
             ]
         )
     elif eps_dd.shape[1] == 3:  # 3D
@@ -65,7 +65,7 @@ def elastic_isotropic(eps_dd: jnp.ndarray, material_params_m: jnp.ndarray):
                 [1.0-nu, nu    , nu    , 0.0            , 0.0             , 0.0             ],
                 [nu    , 1.0-nu, nu    , 0.0            , 0.0             , 0.0             ],
                 [nu    , nu    , 1.0-nu, 0.0            , 0.0             , 0.0             ],
-                [0.0   , 0.0   , 0.0   , (1.0-2.0*nu)/nu, 0.0             , 0.0             ],
+                [0.0   , 0.0   , 0.0   , (1.0-2.0*nu)/2.0, 0.0             , 0.0             ],
                 [0.0   , 0.0   , 0.0   , 0.0            , (1.0-2.0*nu)/2.0, 0.0             ],
                 [0.0   , 0.0   , 0.0   , 0.0            , 0.0             , (1.0-2.0*nu)/2.0]
             ]
